@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const ctrl = require('../controllers/mainController');
+const { protect, restrictTo } = require('../middleware/auth');
+router.use(protect, restrictTo('admin', 'superadmin'));
+router.get('/', ctrl.getWebhooks);
+router.post('/', ctrl.createWebhook);
+router.put('/:id', ctrl.updateWebhook);
+router.delete('/:id', ctrl.deleteWebhook);
+module.exports = router;
